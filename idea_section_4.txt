@@ -1,0 +1,14 @@
+Most people subscribe to dozens of Telegram channels across news, tech, deals, and videos, but end up overwhelmed by the flood of unread posts. Important updates get buried, time-sensitive deals expire unseen, and valuable content goes unconsumed. 
+
+Our solution is an agentic AI platform that automatically monitors your Telegram channels and transforms raw posts into organized, scannable dashboards — without any manual effort. 
+
+The system runs a pipeline of specialized AI agents:
+1. Harvester Agent: Listens to Telegram channels in real-time via MTProto.
+2. Parser Agent: Identifies content types (articles, YouTube links, deals, images, discussions).
+3. Classifier & Enricher Agents: Categorize content using Claude Sonnet and fetch deep context (article text, video transcripts, price history).
+4. Summarizer Agent: Produces scan-ready "TL;DRs" tailored to each content type.
+5. Curator Agent: Ranks and routes content to the appropriate destination based on relevance and urgency.
+
+The Output: Four live dashboards — Deals Dashboard, News Digest, Video Queue, and Top Picks — along with smart push notifications for urgent arrivals (expiring deals, breaking news) and a semantic search interface to query past content. 
+
+Orchestrated using LangGraph for flexible agentic workflows and Temporal for durable state management, the platform demonstrates true autonomous behavior: Plan → Act → Observe → Adapt loops, where AI makes decisions at every stage, not just generating text.
