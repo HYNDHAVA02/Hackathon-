@@ -1,0 +1,97 @@
+{
+  "scanned_at": "2026-03-31T00:00:00Z",
+  "project": "AI Spend Anomaly Detector",
+  "root": "C:/Users/hyndh/OneDrive/Desktop/files_aws_anthropic",
+  "language": "Python",
+  "entrypoint": "app.py",
+  "cli_entrypoint": "orchestrator.py",
+  "coverage": {
+    "total_source_files_estimated": 10,
+    "files_scanned": 10,
+    "coverage_percent": 100,
+    "truncated": false,
+    "ignored_directories": [
+      ".venv (virtual environment — excluded by default ignore rules)"
+    ]
+  },
+  "modules": [
+    {
+      "name": "agents",
+      "path": "agents/",
+      "language": "Python",
+      "entry_files": [
+        "agents/ingestion_agent.py",
+        "agents/detection_agent.py",
+        "agents/root_cause_agent.py",
+        "agents/recommendation_agent.py"
+      ],
+      "public_interfaces": [
+        "IngestionAgent.ingest_csv(csv_text) -> int",
+        "IngestionAgent.ingest_json(json_text) -> int",
+        "IngestionAgent.ingest_dataframe(df) -> int",
+        "DetectionAgent.detect(days) -> list[dict]",
+        "RootCauseAgent.analyse(anomalies) -> list[dict]",
+        "RecommendationAgent.recommend(anomalies) -> list[dict]"
+      ],
+      "test_directory_exists": false,
+      "config_files": ["../config.py"],
+      "claude_md": "agents/CLAUDE.md",
+      "gaps": ["no_tests", "no_type_stubs"]
+    },
+    {
+      "name": "utils",
+      "path": "utils/",
+      "language": "Python",
+      "entry_files": [
+        "utils/bedrock_client.py",
+        "utils/database.py",
+        "utils/data_generator.py"
+      ],
+      "public_interfaces": [
+        "call_claude(prompt, system, max_tokens, model_id) -> str",
+        "init_db() -> None",
+        "get_connection() -> sqlite3.Connection",
+        "fetch_spend_df(days) -> pd.DataFrame",
+        "fetch_anomalies_df(limit) -> pd.DataFrame",
+        "insert_anomaly(record) -> None",
+        "generate_spend_logs(days, records_per_day, seed) -> pd.DataFrame"
+      ],
+      "test_directory_exists": false,
+      "config_files": ["../config.py"],
+      "claude_md": "utils/CLAUDE.md",
+      "gaps": ["no_tests"]
+    },
+    {
+      "name": "data",
+      "path": "data/",
+      "files": ["data/spend.db"],
+      "type": "sqlite_database",
+      "tables": ["spend_logs", "anomalies"],
+      "gaps": ["no_migration_scripts", "no_seed_sql_files"]
+    }
+  ],
+  "root_files": {
+    "app.py": "Streamlit dashboard — four tabs: Overview, Anomalies, Trends, Ask the Agent",
+    "orchestrator.py": "Wires DetectionAgent -> RootCauseAgent -> RecommendationAgent; CLI interface",
+    "config.py": "All thresholds (ZSCORE_THRESHOLD=2.5, IQR_MULTIPLIER=1.5, MIN_DATA_POINTS=5), model IDs, cost rates per 1K tokens",
+    "requirements.txt": "boto3, streamlit, pandas, numpy, plotly, python-dotenv, langchain",
+    ".env": "AWS_PROFILE, BEDROCK_REGION, BEDROCK_MODEL_ID",
+    "high_level_spec_section_5.md": "Architecture specification document",
+    "idea_section_4.txt": "Hackathon pitch / problem statement"
+  },
+  "dependency_summary": {
+    "ai_backend": "Amazon Bedrock (Claude 3 Haiku default; Claude 3.5 Sonnet configurable)",
+    "auth": "IAM via AWS CLI named profile (no API key)",
+    "ui": "Streamlit >= 1.35.0",
+    "data": "SQLite (stdlib), Pandas >= 2.0, NumPy >= 1.26",
+    "viz": "Plotly >= 5.20",
+    "env": "python-dotenv"
+  },
+  "gaps_summary": [
+    "no_automated_tests_anywhere",
+    "no_gitignore_present",
+    "no_env_example_file",
+    "langchain_in_requirements_but_not_used_in_source"
+  ],
+  "next_scan_priorities": []
+}

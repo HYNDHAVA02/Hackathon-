@@ -1,14 +1,12 @@
-Most people subscribe to dozens of Telegram channels across news, tech, deals, and videos, but end up overwhelmed by the flood of unread posts. Important updates get buried, time-sensitive deals expire unseen, and valuable content goes unconsumed. 
+Most enterprises are rapidly adopting generative AI, but they face a major challenge: "AI Spend Leakage." Unlike traditional cloud resources, LLM costs are unpredictable, driven by token surges, inefficient model selection, and runaway agentic loops. Important cost spikes get buried in complex billing logs, often discovered only when the monthly bill arrives.
 
-Our solution is an agentic AI platform that automatically monitors your Telegram channels and transforms raw posts into organized, scannable dashboards — without any manual effort. 
+Our solution is the "AI Spend Anomaly Detector" — an agentic AI FinOps platform that monitors, analyzes, and optimizes AI infrastructure costs in real-time. 
 
-The system runs a pipeline of specialized AI agents:
-1. Harvester Agent: Listens to Telegram channels in real-time via MTProto.
-2. Parser Agent: Identifies content types (articles, YouTube links, deals, images, discussions).
-3. Classifier & Enricher Agents: Categorize content using Claude Sonnet and fetch deep context (article text, video transcripts, price history).
-4. Summarizer Agent: Produces scan-ready "TL;DRs" tailored to each content type.
-5. Curator Agent: Ranks and routes content to the appropriate destination based on relevance and urgency.
+The system runs a specialized agentic pipeline:
+1. Detection Agent: Combines statistical Z-scoring with LLM verification to identify spend anomalies (e.g., a "token storm" or a team using high-tier models for simple tasks).
+2. Root Cause Agent: Autonomously performs deep data forensics using Claude 3.5 Sonnet to explain exactly "why" an anomaly occurred (e.g., an unoptimized loop in a dev environment).
+3. Recommendation Agent: Provides actionable, context-aware remediation steps, such as switching to cost-efficient models (e.g., Claude 3 Haiku for simple extraction) or implementing budget-based throttling.
 
-The Output: Four live dashboards — Deals Dashboard, News Digest, Video Queue, and Top Picks — along with smart push notifications for urgent arrivals (expiring deals, breaking news) and a semantic search interface to query past content. 
+The Output: A real-time Streamlit dashboard featuring an Overview of global spend, an Anomaly Triage center, and an "Ask the FinOps Agent" chat interface for natural language querying of spend data.
 
-Orchestrated using LangGraph for flexible agentic workflows and Temporal for durable state management, the platform demonstrates true autonomous behavior: Plan → Act → Observe → Adapt loops, where AI makes decisions at every stage, not just generating text.
+Orchestrated using a modular agent framework and powered by Amazon Bedrock, the platform moves beyond simple monitoring to autonomous FinOps—detecting, diagnosing, and recommending optimizations without manual oversight.
